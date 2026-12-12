@@ -1,0 +1,361 @@
+{
+  "info": {
+    "name": "ProfitPilot API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base",
+      "value": "http://localhost:4000"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base}}/api/health",
+          "host": [
+            "{{base}}"
+          ],
+          "path": [
+            "api",
+            "health"
+          ]
+        }
+      }
+    },
+    {
+      "name": "KPIs",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base}}/api/kpis",
+          "host": [
+            "{{base}}"
+          ],
+          "path": [
+            "api",
+            "kpis"
+          ]
+        }
+      }
+    },
+    {
+      "name": "One KPI",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base}}/api/kpis/net_profit",
+          "host": [
+            "{{base}}"
+          ],
+          "path": [
+            "api",
+            "kpis",
+            "net_profit"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Levers",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base}}/api/levers",
+          "host": [
+            "{{base}}"
+          ],
+          "path": [
+            "api",
+            "levers"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Baseline",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base}}/api/baseline",
+          "host": [
+            "{{base}}"
+          ],
+          "path": [
+            "api",
+            "baseline"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Guardrails",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base}}/api/guardrails",
+          "host": [
+            "{{base}}"
+          ],
+          "path": [
+            "api",
+            "guardrails"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Simulate - official checkpoint",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base}}/api/scenarios/simulate",
+          "host": [
+            "{{base}}"
+          ],
+          "path": [
+            "api",
+            "scenarios",
+            "simulate"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"levers\": {\n    \"marketing_spend\": -0.2,\n    \"arpu\": 0.08,\n    \"ctc_per_head\": 0.05\n  }\n}"
+        }
+      }
+    },
+    {
+      "name": "Simulate - invalid lever (400)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base}}/api/scenarios/simulate",
+          "host": [
+            "{{base}}"
+          ],
+          "path": [
+            "api",
+            "scenarios",
+            "simulate"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"levers\": {\n    \"bogus\": 0.1\n  }\n}"
+        }
+      }
+    },
+    {
+      "name": "Compare",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base}}/api/scenarios/compare",
+          "host": [
+            "{{base}}"
+          ],
+          "path": [
+            "api",
+            "scenarios",
+            "compare"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"scenarios\": [\n    {\n      \"name\": \"Board case\",\n      \"levers\": {\n        \"marketing_spend\": -0.2,\n        \"arpu\": 0.08,\n        \"ctc_per_head\": 0.05\n      }\n    },\n    {\n      \"name\": \"Price +4%\",\n      \"levers\": {\n        \"arpu\": 0.04\n      }\n    }\n  ]\n}"
+        }
+      }
+    },
+    {
+      "name": "Price sensitivity",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base}}/api/scenarios/sensitivity",
+          "host": [
+            "{{base}}"
+          ],
+          "path": [
+            "api",
+            "scenarios",
+            "sensitivity"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"levers\": {},\n  \"fromPct\": -10,\n  \"toPct\": 40,\n  \"stepPct\": 1\n}"
+        }
+      }
+    },
+    {
+      "name": "Lever impact",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base}}/api/scenarios/lever-impact",
+          "host": [
+            "{{base}}"
+          ],
+          "path": [
+            "api",
+            "scenarios",
+            "lever-impact"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"levers\": {}\n}"
+        }
+      }
+    },
+    {
+      "name": "Optimize 1700",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base}}/api/scenarios/optimize",
+          "host": [
+            "{{base}}"
+          ],
+          "path": [
+            "api",
+            "scenarios",
+            "optimize"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"targetNetProfit\": 1700\n}"
+        }
+      }
+    },
+    {
+      "name": "Chat - what-if",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base}}/api/chat",
+          "host": [
+            "{{base}}"
+          ],
+          "path": [
+            "api",
+            "chat"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"message\": \"Increase price by 5% and reduce marketing by 15%. Is it profitable?\",\n  \"levers\": {}\n}"
+        }
+      }
+    },
+    {
+      "name": "Chat - follow-up",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base}}/api/chat",
+          "host": [
+            "{{base}}"
+          ],
+          "path": [
+            "api",
+            "chat"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"message\": \"Now reduce marketing by 10%\",\n  \"levers\": {\n    \"arpu\": 0.05,\n    \"marketing_spend\": -0.15\n  }\n}"
+        }
+      }
+    }
+  ]
+}
